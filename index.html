@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zakat calculator</title>
+<meta name="claude:search" content="A calm, step-by-step zakat calculator that walks through cash, gold and silver, investments, money owed and debts, in several currencies, then shows the zakat due against the nisab. It explains who can and cannot receive zakat, including relatives, and whether you need to tell them, and plans a monthly set-aside from salary. Soft sage and sand colours with an eight-point star emblem and a lantern path that lights up as you go.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232e5a52'/%3E%3Cg stroke='%23f4cf72' stroke-width='6' fill='none' stroke-linejoin='round'%3E%3Crect x='23' y='23' width='54' height='54'/%3E%3Crect x='23' y='23' width='54' height='54' transform='rotate(45 50 50)'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='7' fill='%23f4cf72'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="artifact-thumbnail" href="og-image.png">
+<meta name="theme-color" content="#2e5a52">
+<meta name="description" content="A gentle, step-by-step zakat calculator: multi-currency, who to give to, and a monthly set-aside plan.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zakat, calmly">
+<meta property="og:description" content="A gentle, step-by-step zakat calculator: multi-currency, who to give to, and a monthly set-aside plan.">
+<meta property="og:url" content="https://farrukhxeeshan.github.io/zakat/">
+<meta property="og:image" content="https://farrukhxeeshan.github.io/zakat/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://farrukhxeeshan.github.io/zakat/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito+Sans:wght@400;600;700&family=Amiri&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1f5f1,#0e1917);--card:light-dark(#ffffff,#142420);--ink:light-dark(#1e2c29,#e4ede8);--mute:light-dark(#5a6b66,#9db1aa);--band:light-dark(#2e5a52,#15302b);--soft:light-dark(#e5eee8,#1a2e29);--line:light-dark(#d8e3dc,#26392f);--sand:light-dark(#efe6d4,#2b2a21);--gold:light-dark(#a87b22,#e3bc62);--glow:#f4cf72;--sage:light-dark(#3f7a6d,#7fb8a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;transition:background 1.6s ease}
+body.done{background:light-dark(#f6efe0,#1c1a12)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0 0 .4em}
+h2{font-size:clamp(26px,4vw,36px)}h3{font-size:21px}
+p{margin:0 0 .8em}.mute{color:var(--mute)}.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#eef5f1;padding:34px 0 18px}
+header h1{font-size:clamp(34px,6vw,52px);color:#fff}
+header p{max-width:620px;color:#cfe2da;margin:0}
+.brand{display:flex;align-items:center;gap:16px;margin-bottom:8px}.brand svg{width:clamp(48px,9vw,64px);flex:none;color:var(--glow)}.brand h1{margin:0}
+.path text.hide{display:none}
+.path{width:100%;height:auto;display:block;margin-top:14px}
+.path .trail{fill:none;stroke:#6f9c90;stroke-width:3;stroke-dasharray:2 9;stroke-linecap:round}
+.path .lamp circle.halo{fill:var(--glow);opacity:0;transition:opacity .8s}
+.path .lamp circle.core{fill:#3d6b62;stroke:#9cc4b8;stroke-width:2;transition:fill .6s}
+.path .lamp.lit circle.core{fill:var(--glow);stroke:#fff3cf}
+.path .lamp.lit circle.halo{opacity:.28}
+.path .lamp.now circle.halo{opacity:.5;animation:breathe 2.6s ease-in-out infinite}
+.path text{fill:#cfe2da;font:600 12px "Nunito Sans",sans-serif;text-anchor:middle}
+@keyframes breathe{50%{opacity:.18}}
+</style>
+<header>
+  <div class="wrap">
+    <div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" fill="rgba(244,207,114,.15)"><rect x="21" y="21" width="58" height="58"/><rect x="21" y="21" width="58" height="58" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="15" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="50" cy="50" r="5" fill="currentColor"/></svg><h1>Zakat, calmly</h1></div>
+    <p>Seven small steps. Take your time: nothing you type leaves this page. By the end you will know what is due, who it can go to, and how to set it aside each month.</p>
+    <svg class="path" id="path" viewBox="0 0 980 120" role="img" aria-label="Your progress through the seven steps"></svg>
+  </div>
+</header>
+
+<style>
+main{padding:26px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,34px);box-shadow:0 10px 30px -22px rgba(30,60,50,.45)}
+.step[hidden]{display:none}
+.step{animation:rise .5s ease}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.kicker{color:var(--sage);font-weight:700;font-size:14px;margin-bottom:4px}
+.lede{color:var(--mute);max-width:640px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:18px 0}
+.opt{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;display:block;background:var(--bg);transition:border-color .2s,background .2s}
+.opt:has(input:checked){border-color:var(--sage);background:var(--soft)}
+.opt input{accent-color:var(--sage);margin-right:6px}
+.opt b{font-size:16.5px}.opt small{display:block;color:var(--mute);font-size:14px;margin-top:4px;line-height:1.45}
+.field{display:grid;gap:6px;margin:14px 0}
+.field label{font-weight:700;font-size:15px}
+input[type=text],input[type=number],input[type=date],select{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:11px;padding:9px 12px;background:var(--bg)}
+input:focus,select:focus{border-color:var(--sage)}
+.rows{display:grid;gap:10px;margin:16px 0 8px}
+.row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,.9fr) 44px;gap:8px;align-items:center}
+.row.inv{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.2fr) 44px}
+.row.gold{grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.1fr) 44px}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;color:var(--mute);font-size:20px}
+.add{border:1.5px dashed var(--sage);color:var(--sage);background:none;border-radius:11px;min-height:44px;padding:0 16px;cursor:pointer;font-weight:700}
+.hint{background:var(--soft);border-radius:12px;padding:12px 16px;font-size:15px;margin:16px 0;color:var(--ink)}
+.hint b{color:var(--sage)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.btn{min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--sage);color:#fff;font-weight:700;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--line)}
+.sofar{color:var(--mute);font-size:15px}.sofar b{color:var(--ink);font-size:17px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--sage);flex:none;margin-top:2px}
+@media(max-width:640px){.row,.row.inv,.row.gold{grid-template-columns:1fr 1fr;background:var(--bg);padding:10px;border-radius:12px;border:1px solid var(--line)}.row>:first-child{grid-column:1/-1}.row .x{justify-self:end}}
+</style>
+<main>
+<div class="wrap">
+<div class="card">
+
+<!-- STEP 1 -->
+<section class="step" data-s="0">
+  <div class="kicker">Step 1 of 7 · Begin</div>
+  <h2>Bismillah. Let us set the scene.</h2>
+  <p class="lede">Choose the currency you think in. Everything you enter in other currencies will be converted into it.</p>
+  <div class="field" style="max-width:360px"><label for="base">Your main currency</label><select id="base"></select></div>
+
+  <h3 style="margin-top:22px">Which nisab will you use?</h3>
+  <p class="lede">Nisab is the minimum wealth, held for a full year, above which zakat becomes due.</p>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="nisab" value="silver" checked><b>Silver (612.36 g)</b><small>Lower threshold, so more people pay and more reaches the poor. Preferred by many UK scholars and by the Hanafi school. <span id="nsv"></span></small></label>
+    <label class="opt"><input type="radio" name="nisab" value="gold"><b>Gold (87.48 g)</b><small>Higher threshold, used by many scholars today, especially when your wealth is mainly cash. <span id="ngv"></span></small></label>
+  </div>
+
+  <h3>Your zakat year</h3>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="year" value="lunar" checked><b>Islamic (lunar) year · 2.5%</b><small>The original practice. Pick a date in the Hijri calendar, such as 1 Ramadan, and repeat it each year.</small></label>
+    <label class="opt"><input type="radio" name="year" value="solar"><b>Calendar year · 2.577%</b><small>A solar year is about 11 days longer, so the rate is raised to keep it fair to the recipients.</small></label>
+  </div>
+
+  <h3>Gold jewellery you wear</h3>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="jew" value="exclude" checked><b>Not zakatable</b><small>The majority view (Maliki, Shafi'i, Hanbali) for jewellery worn regularly in normal amounts.</small></label>
+    <label class="opt"><input type="radio" name="jew" value="include"><b>Zakatable</b><small>The Hanafi view, and the more cautious choice. Jewellery kept as savings is zakatable in every view.</small></label>
+  </div>
+  <div class="nav"><span class="sofar">Take a breath. This takes about five minutes.</span><button class="btn" data-go="1">Begin</button></div>
+</section>
+
+<!-- STEP 2 -->
+<section class="step" data-s="1" hidden>
+  <div class="kicker">Step 2 of 7 · Cash and savings</div>
+  <h2>What do you hold in cash and in the bank?</h2>
+  <p class="lede">Use the balance on your zakat date. Add a line for each account, in whatever currency it is held.</p>
+  <div class="rows" id="cash"></div>
+  <button class="add" data-add="cash">+ Add an account</button>
+  <div class="hint"><b>Include:</b> current and savings accounts, cash at home, money in wallets like PayPal or Revolut, savings held abroad, and cash set aside for a goal (a house deposit or Hajj fund is still yours until it is spent).<br><b>Interest:</b> any bank interest is not your wealth to keep. Give it away to charity, without the intention of reward, and leave it out here.</div>
+  <div class="nav"><button class="btn ghost" data-go="0">Back</button><span class="sofar">So far <b class="run"></b></span><button class="btn" data-go="2">Next</button></div>
+</section>
+
+<!-- STEP 3 -->
+<section class="step" data-s="2" hidden>
+  <div class="kicker">Step 3 of 7 · Gold and silver</div>
+  <h2>Any gold or silver?</h2>
+  <p class="lede">Weigh it in grams and pick its purity. Only the pure metal counts, so 22 carat counts as 22/24.</p>
+  <div class="rows" id="gold"></div>
+  <button class="add" data-add="gold">+ Add gold</button>
+  <div class="field" style="max-width:360px;margin-top:20px"><label for="silver">Silver you own (grams, pure)</label><input type="number" id="silver" min="0" step="any" inputmode="decimal" placeholder="0"></div>
+  <div class="hint"><b>Tick "worn jewellery"</b> on pieces you wear regularly. They are counted only if you chose the Hanafi view in step 1. Coins, bars and jewellery kept as savings always count.</div>
+  <div class="nav"><button class="btn ghost" data-go="1">Back</button><span class="sofar">So far <b class="run"></b></span><button class="btn" data-go="3">Next</button></div>
+</section>
+
+<!-- STEP 4 -->
+<section class="step" data-s="3" hidden>
+  <div class="kicker">Step 4 of 7 · Investments</div>
+  <h2>Shares, funds, crypto and pensions</h2>
+  <p class="lede">Enter today's market value. How much of it is zakatable depends on why you hold it.</p>
+  <div class="rows" id="inv"></div>
+  <button class="add" data-add="inv">+ Add an investment</button>
+  <div class="field" style="max-width:360px;margin-top:20px"><label for="lt">Zakatable share of long-term holdings (%)</label><input type="number" id="lt" min="0" max="100" step="1" value="30" inputmode="decimal"></div>
+  <div class="hint"><b>Bought to sell soon (trading):</b> pay on 100% of the value.<br><b>Held long term for dividends or growth:</b> you only own a slice of each company's cash, stock and receivables. 30% of market value is a common shortcut for that slice; type 100% here to be cautious.<br><b>Crypto:</b> treated like cash or trading stock, so 100%.<br><b>Pensions:</b> scholars differ. A common view is to count only what you could take out today, after tax and penalties.</div>
+  <div class="nav"><button class="btn ghost" data-go="2">Back</button><span class="sofar">So far <b class="run"></b></span><button class="btn" data-go="4">Next</button></div>
+</section>
+
+<!-- STEP 5 -->
+<section class="step" data-s="4" hidden>
+  <div class="kicker">Step 5 of 7 · Owed to you and business</div>
+  <h2>Money you are owed, and business assets</h2>
+  <p class="lede">Count loans you expect to be repaid, and any stock or cash in a business you own.</p>
+  <div class="rows" id="owed"></div>
+  <button class="add" data-add="owed">+ Add a line</button>
+  <div class="hint"><b>Leave out</b> debts you doubt will be repaid; pay on them when they come back. <b>Leave out</b> your home, car, furniture and tools you use for work. Property bought to sell counts at its value; rental property counts only through the rent you have saved.</div>
+  <div class="nav"><button class="btn ghost" data-go="3">Back</button><span class="sofar">So far <b class="run"></b></span><button class="btn" data-go="5">Next</button></div>
+</section>
+
+<!-- STEP 6 -->
+<section class="step" data-s="5" hidden>
+  <div class="kicker">Step 6 of 7 · What you owe</div>
+  <h2>What do you owe right now?</h2>
+  <p class="lede">Debts that are due now reduce what is zakatable. Almost done.</p>
+  <div class="rows" id="debt"></div>
+  <button class="add" data-add="debt">+ Add a debt</button>
+  <label class="check" style="margin-top:20px"><input type="checkbox" id="instOn"><span>Also deduct the next 12 months of instalments on a long-term loan or mortgage. <span class="mute">Some contemporary scholars allow this; others deduct only what is due now.</span></span></label>
+  <div class="field" style="max-width:360px"><label for="inst">12 months of instalments (in your main currency)</label><input type="number" id="inst" min="0" step="any" inputmode="decimal" placeholder="0"></div>
+  <div class="nav"><button class="btn ghost" data-go="4">Back</button><span class="sofar">So far <b class="run"></b></span><button class="btn" data-go="6">See my zakat</button></div>
+</section>
+
+<!-- STEP 7 -->
+<style>
+.result{text-align:center;padding:10px 0 6px;position:relative}
+.lantern{width:110px;height:auto;display:block;margin:0 auto 6px;filter:drop-shadow(0 0 0 rgba(244,207,114,0));transition:filter 1.8s}
+body.done .lantern{filter:drop-shadow(0 0 22px rgba(244,207,114,.9))}
+.lantern .flame{opacity:.25;transition:opacity 1.8s}
+body.done .lantern .flame{opacity:1;animation:flick 3s ease-in-out infinite}
+@keyframes flick{50%{opacity:.8}}
+.due{font-family:Fraunces,Georgia,serif;font-size:clamp(46px,9vw,76px);line-height:1;color:var(--gold);margin:6px 0}
+.ayah{font-family:Amiri,serif;font-size:26px;direction:rtl;margin:14px 0 2px}
+.bars{display:grid;gap:9px;margin:22px auto 6px;max-width:680px;text-align:left}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) minmax(0,7.5em);gap:10px;align-items:center;font-size:15px}
+.bar.tot{grid-template-columns:minmax(0,1fr) auto;border-top:1px solid var(--line);padding-top:10px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--sage)}
+.bar.neg i{background:light-dark(#c9b7a0,#6d6152)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) auto}.bar i{grid-column:1/-1;grid-row:2}}
+.nis{font-size:15px;color:var(--mute);margin-top:8px}
+</style>
+<section class="step" data-s="6" hidden>
+  <div class="kicker">Step 7 of 7 · Your zakat</div>
+  <div class="result">
+    <svg class="lantern" viewBox="0 0 100 150" aria-hidden="true">
+      <path d="M50 4v14" stroke="var(--gold)" stroke-width="3"/>
+      <path d="M30 22h40l-6 10H36z" fill="var(--gold)"/>
+      <path d="M34 32h32l8 70H26z" fill="var(--soft)" stroke="var(--gold)" stroke-width="3"/>
+      <path class="flame" d="M50 52c9 12 11 22 0 34-11-12-9-22 0-34z" fill="#f4cf72"/>
+      <path d="M50 32v70M38 32l-6 70M62 32l6 70" stroke="var(--gold)" stroke-width="1.5" opacity=".5"/>
+      <path d="M24 102h52l-6 12H30z" fill="var(--gold)"/>
+    </svg>
+    <h2 id="rTitle">Your zakat this year</h2>
+    <div class="due" id="rDue"></div>
+    <p id="rMsg" class="lede" style="margin:0 auto"></p>
+    <div class="bars" id="rBars"></div>
+    <p class="nis" id="rNis"></p>
+    <div class="ayah">رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ</div>
+    <p class="mute" style="font-size:15px">Our Lord, accept this from us; You are the All-Hearing, the All-Knowing. (Al-Baqarah 2:127)</p>
+  </div>
+  <div class="nav"><button class="btn ghost" data-go="5">Back</button><button class="btn ghost" id="copy">Copy summary</button><button class="btn" data-go="0">Start again</button></div>
+</section>
+
+</div>
+</div>
+</main>
+
+<style>
+.band{padding:46px 0}
+.band.alt{background:var(--soft)}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:26px;align-items:start}
+.big{font-family:Fraunces,Georgia,serif;font-size:clamp(34px,6vw,50px);color:var(--sage);line-height:1}
+.meter{height:16px;border-radius:8px;background:var(--line);overflow:hidden;margin:10px 0 6px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--sage),var(--gold));border-radius:8px;transition:width .5s}
+input[type=range]{width:100%;accent-color:var(--sage);height:44px}
+@media(max-width:760px){.plan{grid-template-columns:1fr}}
+</style>
+<section class="band alt">
+  <div class="wrap">
+    <h2>Set it aside a little each month</h2>
+    <p class="lede">Spreading your zakat over the year makes the day it falls due feel light. Most scholars (Hanafi, Shafi'i and Hanbali) also allow paying in advance, in instalments, once you hold the nisab.</p>
+    <div class="plan">
+      <div class="card">
+        <div class="field"><label for="sal">Your monthly take-home salary (<span class="bc"></span>)</label><input type="number" id="sal" min="0" step="any" inputmode="decimal" placeholder="e.g. 3500"></div>
+        <div class="field"><label for="pct">Set aside each month: <b id="pctL">2%</b> of salary</label><input type="range" id="pct" min="0.5" max="15" step="0.5" value="2"></div>
+      </div>
+      <div>
+        <p class="mute" style="margin:0">To cover this year's zakat you need to set aside</p>
+        <div class="big" id="pMonth">–</div>
+        <p id="pPct" class="mute"></p>
+        <div class="meter"><i id="pBar" style="width:0"></i></div>
+        <p id="pMsg"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.grid8{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0 6px}
+.g{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.g b{display:block;font-size:16.5px}.g span{font-size:14.5px;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:18px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.list ul{margin:8px 0 0;padding-left:20px}.list li{margin:7px 0}
+.list.yes h3{color:var(--sage)}.list.no h3{color:light-dark(#8a5a3c,#d9a27f)}
+.qa{max-width:780px}
+</style>
+<section class="band">
+  <div class="wrap">
+    <h2>Who can receive your zakat</h2>
+    <p class="lede">The Qur'an names eight groups (At-Tawbah 9:60). Zakat must reach someone in one of them.</p>
+    <div class="grid8">
+      <div class="g"><b>The poor</b><span>Those with little or nothing to meet their needs.</span></div>
+      <div class="g"><b>The needy</b><span>Those who earn something but not enough to live on.</span></div>
+      <div class="g"><b>Zakat workers</b><span>People appointed to collect and distribute it.</span></div>
+      <div class="g"><b>Hearts to be reconciled</b><span>New Muslims, or others whose support for the community is sought.</span></div>
+      <div class="g"><b>Freeing captives</b><span>Ransoming those held in bondage.</span></div>
+      <div class="g"><b>People in debt</b><span>Those unable to repay debts taken for lawful needs.</span></div>
+      <div class="g"><b>In the cause of Allah</b><span>Understood by scholars in different ways; ask your local scholar.</span></div>
+      <div class="g"><b>The stranded traveller</b><span>Someone cut off from their money while away from home.</span></div>
+    </div>
+
+    <div class="two">
+      <div class="list yes">
+        <h3>Your family: you can give to</h3>
+        <p class="mute" style="margin:0">If they are eligible, and you are not already obliged to support them. The Prophet ﷺ said charity to a relative counts twice: as charity, and as keeping family ties (Tirmidhi).</p>
+        <ul>
+          <li>Brothers and sisters</li>
+          <li>Uncles, aunts, nephews, nieces and cousins</li>
+          <li>In-laws, such as your spouse's parents or siblings</li>
+          <li>Step-relatives</li>
+          <li>A wife may give to her needy husband in the majority view, based on the hadith of Zaynab, wife of Ibn Mas'ud (Bukhari). Abu Hanifa did not allow it.</li>
+        </ul>
+      </div>
+      <div class="list no">
+        <h3>You cannot give to</h3>
+        <ul>
+          <li>Your parents and grandparents, however far up</li>
+          <li>Your children and grandchildren, however far down</li>
+          <li>Your wife (a husband must already provide for her)</li>
+          <li>Anyone whose upkeep you are already responsible for</li>
+          <li>People who are themselves wealthy (own the nisab beyond their needs), unless they qualify as a debtor or stranded traveller</li>
+          <li>Descendants of the Prophet ﷺ (Banu Hashim)</li>
+          <li>Non-Muslims, in the majority view (they can receive your sadaqah freely)</li>
+          <li>Building mosques or general projects, in the majority view, since zakat must become a person's own property</li>
+          <li>Yourself, in any form: you cannot count a loan you write off, or a bill you pay for your own benefit</li>
+        </ul>
+        <p class="mute" style="margin:10px 0 0;font-size:15px">Your parents and children can still be helped from your other wealth, which is a duty and a great reward in itself.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap qa">
+    <h2>Do you need to tell them it is zakat?</h2>
+    <p><b>No.</b> What makes it zakat is your intention (niyyah) when you give it, or when you set the amount aside for zakat. The person receiving it does not need to know.</p>
+    <p>Many scholars encourage you not to say, to protect the dignity of the person, especially a relative. You can hand it over simply as a gift. The Qur'an praises giving openly, but says giving quietly to the poor is better for you (Al-Baqarah 2:271).</p>
+    <p><b>Two exceptions.</b> If you give through a charity, tell the charity it is zakat, so they spend it only on the eight groups. And do check, with reasonable care, that the person is eligible. If you check in good faith and later learn they were not, many scholars, the Hanafis among them, say your zakat still counts.</p>
+    <h3 style="margin-top:22px">Good practice</h3>
+    <p>Pay promptly once your zakat date arrives. Begin with needy relatives and neighbours, then your local community, then further afield. Keep a short private note of what you gave and when, so next year starts easily.</p>
+  </div>
+</section>
+
+<style>
+.rates{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+.rates td,.rates th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+.rates input{min-height:40px}
+.status{font-size:14.5px;color:var(--mute);margin:8px 0}
+footer{padding:30px 0 50px;color:var(--mute);font-size:14.5px}
+</style>
+<section class="band">
+  <div class="wrap">
+    <h2>Rates used</h2>
+    <p class="lede">Prices and exchange rates move every day. You can use today's rates, or type your own average, such as your bank's average rate over the year. Any change here updates every figure above.</p>
+    <button class="btn ghost" id="live">Fetch today's rates</button>
+    <p class="status" id="status">Using built-in approximate rates (15 December 2026). Edit any of them below.</p>
+    <div class="two" style="margin-top:6px">
+      <div class="list">
+        <h3>Gold and silver (per gram, <span class="bc"></span>)</h3>
+        <div class="field"><label for="gp">Gold, 24 carat</label><input type="number" id="gp" step="any" min="0" inputmode="decimal"></div>
+        <div class="field"><label for="sp">Silver, pure</label><input type="number" id="sp" step="any" min="0" inputmode="decimal"></div>
+      </div>
+      <div class="list scroll">
+        <h3>Currencies</h3>
+        <table class="rates"><thead><tr><th>Currency</th><th>1 <span class="bc"></span> equals</th></tr></thead><tbody id="rt"></tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><div style="width:40px;color:var(--gold);margin-bottom:10px"><svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" fill="rgba(244,207,114,.15)"><rect x="21" y="21" width="58" height="58"/><rect x="21" y="21" width="58" height="58" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="15" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="50" cy="50" r="5" fill="currentColor"/></svg></div>
+    <p>This calculator follows widely held views and notes where the schools differ. It is a guide, not a fatwa: for anything unusual (a business, property, a complicated pension), please ask a scholar you trust. Nothing you enter is stored or sent anywhere.</p>
+  </div>
+</footer>
+
+<script>
+{
+const CUR={GBP:'British pound',USD:'US dollar',EUR:'Euro',PKR:'Pakistani rupee',INR:'Indian rupee',BDT:'Bangladeshi taka',AED:'UAE dirham',SAR:'Saudi riyal',MYR:'Malaysian ringgit',TRY:'Turkish lira',CAD:'Canadian dollar',AUD:'Australian dollar',EGP:'Egyptian pound'};
+// units per 1 USD, approximate, mid-December 2026
+const R={USD:1,GBP:0.745,EUR:0.855,PKR:281,INR:88.5,BDT:122,AED:3.6725,SAR:3.75,MYR:4.2,TRY:42,CAD:1.38,AUD:1.52,EGP:48};
+const OZ=31.1035;
+let gUsd=3700/OZ, sUsd=45.2/OZ;
+const TYPES={trade:'Bought to sell (100%)',long:'Long-term holding',crypto:'Crypto (100%)',pension:'Pension, accessible now (100%)'};
+const S={base:'GBP',nisab:'silver',year:'lunar',jew:'exclude',silver:'',lt:30,inst:'',instOn:false,
+  cash:[{l:'Bank accounts',a:'',c:'GBP'},{l:'Cash at home',a:'',c:'GBP'}],
+  gold:[{l:'Gold coins or bars',g:'',k:24,j:false}],
+  inv:[{l:'Shares and ETFs',a:'',c:'GBP',t:'long'}],
+  owed:[{l:'Money lent, expected back',a:'',c:'GBP'}],
+  debt:[{l:'Bills and card balances due now',a:'',c:'GBP'}]};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const num=v=>Math.max(0,parseFloat(v)||0);
+const toB=(a,c)=>num(a)/R[c]*R[S.base];
+const gP=()=>gUsd*R[S.base], sP=()=>sUsd*R[S.base];
+const fmt=(v,c=S.base)=>{try{return new Intl.NumberFormat(undefined,{style:'currency',currency:c,maximumFractionDigits:(v>0&&v<100)?2:0}).format(v)}catch(e){return c+' '+v.toFixed(2)}};
+const curOpts=c=>Object.keys(CUR).map(k=>`<option value="${k}"${k===c?' selected':''}>${k}</option>`).join('');
+
+/* lantern path */
+const names=['Begin','Cash','Gold','Invest','Owed','Owe','Zakat'];
+const svg=$('#path');
+function drawPath(){
+  const W=Math.max(300,svg.clientWidth||980), wide=W>560, H=wide?120:84, m=wide?60:22, r=wide?10:9;
+  const pts=names.map((n,i)=>[m+i*(W-2*m)/6,wide?(i%2?42:72):(i%2?26:46)]);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=`<path class="trail" d="M${pts.map(p=>p.join(' ')).join(' L')}"/>`+pts.map((p,i)=>`<g class="lamp" data-i="${i}"><circle class="halo" cx="${p[0]}" cy="${p[1]}" r="${r*2.2}"/><circle class="core" cx="${p[0]}" cy="${p[1]}" r="${r}"/><text x="${p[0]}" y="${p[1]+(i%2?-r-10:r+22)}" class="${wide||i===step?'':'hide'}">${names[i]}</text></g>`).join('');
+  lamps();
+}
+function lamps(){$$('.lamp').forEach(l=>{const i=+l.dataset.i;l.classList.toggle('lit',i<=step);l.classList.toggle('now',i===step);const t=l.querySelector('text');if(svg.clientWidth<=560)t.classList.toggle('hide',i!==step)})}
+const pathRO=new ResizeObserver(drawPath);
+
+/* rows */
+function rowHTML(k,r,i){
+  const x=`<button class="x" data-del="${k}" data-i="${i}" aria-label="Remove">×</button>`;
+  const lab=`<input type="text" data-k="${k}" data-i="${i}" data-f="l" value="${esc(r.l)}" aria-label="Description">`;
+  if(k==='gold') return `<div class="row gold">${lab}<input type="number" min="0" step="any" inputmode="decimal" placeholder="Grams" data-k="${k}" data-i="${i}" data-f="g" value="${esc(r.g)}" aria-label="Grams"><select data-k="${k}" data-i="${i}" data-f="k" aria-label="Carat">${[24,22,21,18,14].map(c=>`<option value="${c}"${+r.k===c?' selected':''}>${c}ct</option>`).join('')}</select><label class="check" style="margin:0"><input type="checkbox" data-k="${k}" data-i="${i}" data-f="j"${r.j?' checked':''}><span style="font-size:14px">Worn jewellery</span></label>${x}</div>`;
+  const amt=`<input type="number" min="0" step="any" inputmode="decimal" placeholder="Amount" data-k="${k}" data-i="${i}" data-f="a" value="${esc(r.a)}" aria-label="Amount">`;
+  const cur=`<select data-k="${k}" data-i="${i}" data-f="c" aria-label="Currency">${curOpts(r.c)}</select>`;
+  if(k==='inv') return `<div class="row inv">${lab}${amt}${cur}<select data-k="${k}" data-i="${i}" data-f="t" aria-label="Why you hold it">${Object.entries(TYPES).map(([v,n])=>`<option value="${v}"${r.t===v?' selected':''}>${n}</option>`).join('')}</select>${x}</div>`;
+  return `<div class="row">${lab}${amt}${cur}${x}</div>`;
+}
+const draw=k=>{$('#'+k).innerHTML=S[k].map((r,i)=>rowHTML(k,r,i)).join('')};
+['cash','gold','inv','owed','debt'].forEach(draw);
+
+/* totals */
+function totals(){
+  const sum=k=>S[k].reduce((t,r)=>t+toB(r.a,r.c),0);
+  const cash=sum('cash'), owed=sum('owed');
+  const gold=S.gold.reduce((t,r)=>t+((!r.j||S.jew==='include')?num(r.g)*r.k/24*gP():0),0)+num(S.silver)*sP();
+  const inv=S.inv.reduce((t,r)=>t+toB(r.a,r.c)*(r.t==='long'?Math.min(100,num(S.lt))/100:1),0);
+  const debt=sum('debt')+(S.instOn?num(S.inst):0);
+  const assets=cash+gold+inv+owed, net=Math.max(0,assets-debt);
+  const nisab=S.nisab==='silver'?612.36*sP():87.48*gP();
+  const rate=S.year==='lunar'?0.025:0.02577;
+  const due=net>=nisab&&net>0?net*rate:0;
+  return {cash,gold,inv,owed,debt,assets,net,nisab,rate,due};
+}
+
+function update(){
+  const T=totals();
+  $$('.run').forEach(e=>e.textContent=fmt(T.assets-T.debt));
+  $$('.bc').forEach(e=>e.textContent=S.base);
+  $('#nsv').textContent='Today about '+fmt(612.36*sP())+'.';
+  $('#ngv').textContent='Today about '+fmt(87.48*gP())+'.';
+  // result
+  const max=Math.max(T.cash,T.gold,T.inv,T.owed,T.debt,1);
+  const bars=[['Cash and savings',T.cash],['Gold and silver',T.gold],['Investments',T.inv],['Owed to you',T.owed],['Less: debts',-T.debt]];
+  $('#rBars').innerHTML=bars.map(([n,v])=>`<div class="bar${v<0?' neg':''}"><span>${n}</span><i style="width:${Math.abs(v)/max*100}%"></i><span>${v<0?'−':''}${fmt(Math.abs(v))}</span></div>`).join('')+`<div class="bar tot"><b>Zakatable wealth</b><b style="text-align:right">${fmt(T.net)}</b></div>`;
+  $('#rNis').textContent=`Nisab (${S.nisab}): ${fmt(T.nisab)} · Rate: ${(T.rate*100).toFixed(3).replace(/0+$/,'').replace(/\.$/,'')}%`;
+  if(T.due>0){
+    $('#rTitle').textContent='Your zakat this year';
+    $('#rDue').textContent=fmt(T.due);
+    $('#rMsg').textContent='You have completed it. May Allah accept it from you, purify your wealth, and place barakah in what remains. Somewhere, this will become someone\'s groceries, rent, or peace of mind.';
+  }else{
+    $('#rTitle').textContent='No zakat is due this year';
+    $('#rDue').textContent=fmt(0);
+    $('#rMsg').textContent=T.net>0?`Your zakatable wealth is below the nisab of ${fmt(T.nisab)}. Nothing is owed, and any sadaqah you give is pure reward. May Allah increase you in good.`:'Add your figures in the earlier steps and your zakat will appear here.';
+  }
+  // planner
+  const sal=num($('#sal').value), pct=+$('#pct').value;
+  $('#pctL').textContent=pct+'%';
+  const m=T.due/12;
+  $('#pMonth').textContent=T.due>0?fmt(m)+' a month':'Nothing yet';
+  if(T.due>0&&sal>0){
+    const need=m/sal*100, pot=sal*pct/100*12;
+    $('#pPct').textContent=`That is ${need.toFixed(1)}% of your monthly salary, for a year's total of ${fmt(T.due)}.`;
+    $('#pBar').style.width=Math.min(100,pot/T.due*100)+'%';
+    $('#pMsg').innerHTML=pot>=T.due?`Setting aside <b>${pct}%</b> (${fmt(sal*pct/100)} a month) gathers ${fmt(pot)} by your next zakat date: enough, with ${fmt(pot-T.due)} over for sadaqah.`:`Setting aside <b>${pct}%</b> (${fmt(sal*pct/100)} a month) gathers ${fmt(pot)}, which is ${fmt(T.due-pot)} short. Move the slider to ${Math.ceil(need*2)/2}% to cover it.`;
+  }else{
+    $('#pPct').textContent=T.due>0?'Add your salary to see it as a share of your pay.':'Finish the calculator above first.';
+    $('#pBar').style.width='0';$('#pMsg').textContent='';
+  }
+  // rates
+  $('#gp').value=gP().toFixed(2);$('#sp').value=sP().toFixed(3);
+}
+
+function rates(){
+  $('#rt').innerHTML=Object.keys(CUR).filter(c=>c!==S.base).map(c=>`<tr><td>${c} · ${CUR[c]}</td><td><input type="number" step="any" min="0" inputmode="decimal" data-rate="${c}" value="${+(R[c]/R[S.base]).toPrecision(5)}" aria-label="Rate for ${c}"></td></tr>`).join('');
+}
+
+/* steps */
+let step=0;
+function go(n){
+  step=n;
+  $$('.step').forEach(s=>s.hidden=+s.dataset.s!==n);
+  lamps();
+  document.body.classList.toggle('done',n===6);
+  update();
+  if(n>0) $('main').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* events */
+$('#base').innerHTML=Object.entries(CUR).map(([k,n])=>`<option value="${k}"${k===S.base?' selected':''}>${k} · ${n}</option>`).join('');
+$('#base').addEventListener('change',e=>{
+  const old=S.base;S.base=e.target.value;
+  ['cash','inv','owed','debt'].forEach(k=>S[k].forEach(r=>{if(r.c===old&&!num(r.a))r.c=S.base}));
+  ['cash','inv','owed','debt'].forEach(draw);rates();update();
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(['nisab','year','jew'].includes(t.name)){S[t.name]=t.value;update()}
+});
+document.addEventListener('input',e=>{
+  const t=e.target,d=t.dataset;
+  if(d.k){S[d.k][+d.i][d.f]=t.type==='checkbox'?t.checked:t.value;update();return}
+  if(d.rate){const v=num(t.value);if(v>0){R[d.rate]=v*R[S.base];update()}return}
+  if(t.id==='silver'){S.silver=t.value;update()}
+  if(t.id==='lt'){S.lt=t.value;update()}
+  if(t.id==='inst'){S.inst=t.value;update()}
+  if(t.id==='instOn'){S.instOn=t.checked;update()}
+  if(t.id==='sal'||t.id==='pct')update();
+});
+['gp','sp'].forEach(id=>$('#'+id).addEventListener('change',e=>{const v=num(e.target.value);if(v>0){if(id==='gp')gUsd=v/R[S.base];else sUsd=v/R[S.base];update()}}));
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.go!==undefined)go(+t.dataset.go);
+  if(t.dataset.add){const k=t.dataset.add;S[k].push(k==='gold'?{l:'',g:'',k:22,j:true}:k==='inv'?{l:'',a:'',c:S.base,t:'long'}:{l:'',a:'',c:S.base});draw(k);update()}
+  if(t.dataset.del){S[t.dataset.del].splice(+t.dataset.i,1);draw(t.dataset.del);update()}
+});
+$('#copy').addEventListener('click',async e=>{
+  const T=totals();
+  const txt=`Zakat summary (${new Date().toLocaleDateString()})\nCash and savings: ${fmt(T.cash)}\nGold and silver: ${fmt(T.gold)}\nInvestments (zakatable part): ${fmt(T.inv)}\nOwed to me: ${fmt(T.owed)}\nLess debts: ${fmt(T.debt)}\nZakatable wealth: ${fmt(T.net)}\nNisab (${S.nisab}): ${fmt(T.nisab)}\nZakat due: ${fmt(T.due)}\nMonthly set-aside: ${fmt(T.due/12)}`;
+  try{await navigator.clipboard.writeText(txt);e.target.textContent='Copied'}catch(err){e.target.textContent='Copy not allowed here'}
+  setTimeout(()=>e.target.textContent='Copy summary',2200);
+});
+$('#live').addEventListener('click',async()=>{
+  const st=$('#status');st.textContent='Fetching…';let ok=[];
+  try{const j=await (await fetch('https://open.er-api.com/v6/latest/USD')).json();if(j.rates){for(const c in CUR)if(j.rates[c])R[c]=j.rates[c];ok.push('exchange rates')}}catch(err){}
+  try{const g=await (await fetch('https://api.gold-api.com/price/XAU')).json();const s=await (await fetch('https://api.gold-api.com/price/XAG')).json();if(g.price&&s.price){gUsd=g.price/OZ;sUsd=s.price/OZ;ok.push('gold and silver')}}catch(err){}
+  st.textContent=ok.length?`Updated ${ok.join(' and ')} to today's rates. You can still type your own averages.`:'Could not reach the rate services from here, so the built-in rates are still in use. You can type your own.';
+  rates();update();
+});
+
+pathRO.observe(svg);rates();go(0);
+}
+</script>
+</body>
+</html>
